@@ -1,0 +1,33 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Build and cache
+.nuxt/
+.output/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Runtime uploads and local db artifacts
+backend/uploads/
+backend/prisma/dev.db*
+
+# Local memory/tooling
+memories/

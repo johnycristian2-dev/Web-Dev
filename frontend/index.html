@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PillsParadise - MVP</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="container">
+          <h1 class="logo">
+            <span class="logo-mark"><i class="bi bi-capsule-pill"></i></span>
+            <span>PillsParadise</span>
+          </h1>
+          <nav class="nav" id="main-nav" style="display: none">
+            <button class="nav-btn active" data-page="products">
+              <i class="bi bi-grid"></i> Produtos
+            </button>
+            <button class="nav-btn" data-page="cart">
+              <i class="bi bi-bag"></i> Carrinho
+              <span id="cart-count" class="badge">0</span>
+            </button>
+            <button class="nav-btn" data-page="chat">
+              <i class="bi bi-chat-dots"></i> Chat
+            </button>
+            <button class="nav-btn" data-page="admin">
+              <i class="bi bi-sliders"></i> Admin
+            </button>
+            <button class="nav-btn" data-page="profile">
+              <i class="bi bi-person"></i> Perfil
+            </button>
+            <button class="nav-btn" id="logout-btn">
+              <i class="bi bi-box-arrow-right"></i> Sair
+            </button>
+          </nav>
+          <div class="user-info" id="user-info" style="display: none">
+            <i class="bi bi-incognito"></i>
+            <span id="user-nickname"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Auth Page -->
+      <div id="auth-page" class="page active">
+        <div class="container">
+          <div class="auth-layout">
+            <aside class="auth-side">
+              <span class="auth-kicker">Anonymous Candy Store</span>
+              <h2>Futurista, discreta e deliciosa.</h2>
+              <p>
+                Entre para explorar cápsulas doces com estilo cyber minimal.
+              </p>
+              <div class="auth-features">
+                <span><i class="bi bi-shield-lock"></i> Privacidade</span>
+                <span
+                  ><i class="bi bi-lightning-charge"></i> Compra rápida</span
+                >
+                <span><i class="bi bi-stars"></i> Visual premium</span>
+              </div>
+            </aside>
+
+            <div class="auth-container">
+              <div class="auth-tabs">
+                <button
+                  class="tab-btn active"
+                  id="login-tab"
+                  onclick="window.switchAuthTab('login')"
+                >
+                  Login
+                </button>
+                <button
+                  class="tab-btn"
+                  id="register-tab"
+                  onclick="window.switchAuthTab('register')"
+                >
+                  Cadastro
+                </button>
+              </div>
+
+              <!-- Login Form -->
+              <form id="login-form" class="auth-form">
+                <h2>Entrar</h2>
+                <p class="auth-subtitle">Acesse seu espaço secreto.</p>
+                <div class="form-group">
+                  <label for="login-nickname">Nickname</label>
+                  <input
+                    type="text"
+                    id="login-nickname"
+                    required
+                    minlength="3"
+                    maxlength="30"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Senha</label>
+                  <input
+                    type="password"
+                    id="login-password"
+                    required
+                    minlength="6"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <div class="error-message" id="login-error"></div>
+              </form>
+
+              <!-- Register Form -->
+              <form id="register-form" class="auth-form" style="display: none">
+                <h2>Cadastrar</h2>
+                <p class="auth-subtitle">Crie uma identidade anônima.</p>
+                <div class="form-group">
+                  <label for="register-nickname">Nickname</label>
+                  <input
+                    type="text"
+                    id="register-nickname"
+                    required
+                    minlength="3"
+                    maxlength="30"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="register-email">Email (opcional)</label>
+                  <input type="email" id="register-email" />
+                  <small>Deixe em branco para cadastro anônimo</small>
+                </div>
+                <div class="form-group">
+                  <label for="register-password">Senha</label>
+                  <input
+                    type="password"
+                    id="register-password"
+                    required
+                    minlength="6"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                <div class="error-message" id="register-error"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Page -->
+      <div id="products-page" class="page">
+        <div class="container">
+          <section class="home-hero">
+            <div class="home-hero-content">
+              <span class="hero-tag">💊 Bem-vindo ao PillsParadise</span>
+              <h2>Sua loja online com mais cuidado, praticidade e estilo</h2>
+              <p>
+                Compre com segurança, receba rápido e acompanhe tudo em uma
+                experiência simples e organizada.
+              </p>
+              <div class="hero-icons">
+                <span>🚚 Entrega rápida</span>
+                <span>🔒 Compra segura</span>
+                <span>💬 Suporte ativo</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="home-highlights">
+            <article class="highlight-card">
+              <div class="highlight-icon">🛡️</div>
+              <h3>Qualidade garantida</h3>
+              <p>Produtos selecionados e com descrição completa.</p>
+            </article>
+            <article class="highlight-card">
+              <div class="highlight-icon">⚡</div>
+              <h3>Compra em poucos cliques</h3>
+              <p>Adicione ao carrinho e finalize seu pedido rapidamente.</p>
+            </article>
+            <article class="highlight-card">
+              <div class="highlight-icon">🎯</div>
+              <h3>Página mais organizada</h3>
+              <p>Layout limpo, intuitivo e focado na melhor experiência.</p>
+            </article>
+          </section>
+
+          <div class="section-header">
+            <h2>Produtos em destaque</h2>
+            <p>Escolha os melhores itens para o seu dia a dia.</p>
+          </div>
+          <div id="products-grid" class="products-grid">
+            <div class="loading">Carregando produtos...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Page -->
+      <div id="cart-page" class="page">
+        <div class="container">
+          <h2>Meu Carrinho</h2>
+          <div id="cart-content">
+            <div class="loading">Carregando carrinho...</div>
+          </div>
+          <div id="cart-summary" style="display: none">
+            <div class="cart-total">
+              <strong>Total:</strong> <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button id="finalize-btn" class="btn btn-primary">
+              Finalizar Pedido
+            </button>
+          </div>
+
+          <!-- Checkout Form -->
+          <div
+            id="checkout-form"
+            class="checkout-container"
+            style="display: none"
+          >
+            <h3>Dados para Entrega</h3>
+            <form id="address-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">Nome Completo</label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    required
+                    minlength="3"
+                    maxlength="120"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Telefone</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    required
+                    minlength="8"
+                    maxlength="30"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="street">Rua</label>
+                  <input
+                    type="text"
+                    id="street"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                  />
+                </div>
+                <div class="form-group" style="flex: 0 0 120px">
+                  <label for="number">Número</label>
+                  <input type="text" id="number" required maxlength="20" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="district">Bairro</label>
+                  <input
+                    type="text"
+                    id="district"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="city">Cidade</label>
+                  <input
+                    type="text"
+                    id="city"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="flex: 0 0 80px">
+                  <label for="state">UF</label>
+                  <input
+                    type="text"
+                    id="state"
+                    required
+                    minlength="2"
+                    maxlength="2"
+                    placeholder="SP"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="zip">CEP</label>
+                  <input
+                    type="text"
+                    id="zip"
+                    required
+                    minlength="5"
+                    maxlength="20"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="complement">Complemento</label>
+                  <input type="text" id="complement" maxlength="120" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button
+                  type="button"
+                  id="cancel-checkout"
+                  class="btn btn-secondary"
+                >
+                  Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  Confirmar Pedido
+                </button>
+              </div>
+              <div class="error-message" id="checkout-error"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Page -->
+      <div id="chat-page" class="page">
+        <div class="container">
+          <h2>Chat da Comunidade</h2>
+          <div class="chat-container">
+            <div id="messages-container" class="messages-container">
+              <div class="loading">Carregando mensagens...</div>
+            </div>
+            <form id="chat-form" class="chat-form">
+              <input
+                type="text"
+                id="message-input"
+                placeholder="Digite sua mensagem..."
+                required
+                maxlength="500"
+              />
+              <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Page -->
+      <div id="admin-page" class="page">
+        <div class="container">
+          <h2>Administração - Adicionar Produto</h2>
+          <div class="admin-container">
+            <form id="product-form" class="product-form">
+              <div class="form-group">
+                <label for="product-name">Nome do Produto</label>
+                <input
+                  type="text"
+                  id="product-name"
+                  required
+                  minlength="2"
+                  maxlength="120"
+                />
+              </div>
+              <div class="form-group">
+                <label for="product-description">Descrição</label>
+                <textarea
+                  id="product-description"
+                  required
+                  minlength="3"
+                  maxlength="2000"
+                  rows="4"
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="product-price">Preço (R$)</label>
+                <input
+                  type="number"
+                  id="product-price"
+                  required
+                  min="0.01"
+                  step="0.01"
+                />
+              </div>
+              <div class="form-group">
+                <label for="product-image">Imagem do Produto</label>
+                <input
+                  type="file"
+                  id="product-image"
+                  accept="image/*"
+                  required
+                />
+                <small>Formatos aceitos: JPG, PNG, GIF</small>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Criar Produto
+              </button>
+              <div class="error-message" id="product-error"></div>
+              <div id="product-success" style="display: none"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Page -->
+      <div id="profile-page" class="page">
+        <div class="container">
+          <div class="profile-container">
+            <div class="profile-header">
+              <div class="profile-avatar-section">
+                <img
+                  id="avatar-preview"
+                  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23e0e0e0%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2224%22%3E👤%3C/text%3E%3C/svg%3E"
+                  alt="Avatar"
+                  class="profile-avatar"
+                />
+                <form id="avatar-form" class="avatar-form">
+                  <input
+                    type="file"
+                    id="avatar-input"
+                    accept="image/*"
+                    style="display: none"
+                  />
+                  <button type="button" class="btn btn-small" id="avatar-btn">
+                    Mudar Avatar
+                  </button>
+                </form>
+              </div>
+              <div class="profile-info-header">
+                <h2 id="profile-nickname">Carregando...</h2>
+                <p id="profile-email">Carregando...</p>
+              </div>
+            </div>
+
+            <div class="profile-tabs">
+              <button
+                class="profile-tab-btn active"
+                onclick="window.switchProfileTab('info')"
+              >
+                Informações
+              </button>
+              <button
+                class="profile-tab-btn"
+                onclick="window.switchProfileTab('password')"
+              >
+                Alterar Senha
+              </button>
+            </div>
+
+            <!-- Aba de Informações -->
+            <form id="profile-info-form" class="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profile-edit-nickname">Nickname</label>
+                  <input
+                    type="text"
+                    id="profile-edit-nickname"
+                    minlength="3"
+                    maxlength="30"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="profile-edit-email">Email</label>
+                  <input type="email" id="profile-edit-email" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profile-edit-location">Local</label>
+                  <input
+                    type="text"
+                    id="profile-edit-location"
+                    maxlength="120"
+                    placeholder="Cidade, Estado"
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="profile-edit-about">Sobre Mim</label>
+                <textarea
+                  id="profile-edit-about"
+                  maxlength="500"
+                  rows="4"
+                  placeholder="Conte algo sobre você..."
+                ></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Salvar Alterações
+                </button>
+              </div>
+              <div class="error-message" id="profile-info-error"></div>
+              <div id="profile-info-success" style="display: none"></div>
+            </form>
+
+            <!-- Aba de Alterar Senha -->
+            <form
+              id="profile-password-form"
+              class="profile-form"
+              style="display: none"
+            >
+              <div class="form-group">
+                <label for="profile-current-password">Senha Atual</label>
+                <input
+                  type="password"
+                  id="profile-current-password"
+                  required
+                  minlength="6"
+                />
+              </div>
+              <div class="form-group">
+                <label for="profile-new-password">Nova Senha</label>
+                <input
+                  type="password"
+                  id="profile-new-password"
+                  required
+                  minlength="6"
+                />
+              </div>
+              <div class="form-group">
+                <label for="profile-confirm-password"
+                  >Confirmar Nova Senha</label
+                >
+                <input
+                  type="password"
+                  id="profile-confirm-password"
+                  required
+                  minlength="6"
+                />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Alterar Senha
+                </button>
+              </div>
+              <div class="error-message" id="profile-password-error"></div>
+              <div id="profile-password-success" style="display: none"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script>
+      // Fallback para garantir que switchAuthTab existe
+      if (!window.switchAuthTab) {
+        console.warn('switchAuthTab não carregado, criando fallback...')
+        window.switchAuthTab = function (tab) {
+          console.log('Fallback: Switching to', tab)
+
+          const loginTab = document.getElementById('login-tab')
+          const registerTab = document.getElementById('register-tab')
+          const loginForm = document.getElementById('login-form')
+          const registerForm = document.getElementById('register-form')
+
+          if (!loginTab || !registerTab || !loginForm || !registerForm) {
+            console.error('Elementos não encontrados!')
+            return
+          }
+
+          loginTab.classList.remove('active')
+          registerTab.classList.remove('active')
+
+          if (tab === 'login') {
+            loginTab.classList.add('active')
+            loginForm.style.display = 'block'
+            registerForm.style.display = 'none'
+          } else if (tab === 'register') {
+            registerTab.classList.add('active')
+            loginForm.style.display = 'none'
+            registerForm.style.display = 'block'
+          }
+
+          console.log(
+            'Forms updated - Login:',
+            loginForm.style.display,
+            'Register:',
+            registerForm.style.display,
+          )
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "johnypi-frontend",
+  "version": "1.0.0",
+  "description": "Frontend MVP para JohnyPI API",
+  "scripts": {
+    "dev": "npx http-server -p 8081 -c-1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

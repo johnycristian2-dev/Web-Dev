@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teste de Tabs</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+      }
+      .tab-btn {
+        padding: 10px 20px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+      }
+      .tab-btn.active {
+        border-bottom-color: blue;
+        color: blue;
+      }
+      .form-container {
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Teste de Tabs - Login/Cadastro</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" onclick="switchTab('register')">Cadastro</button>
+    </div>
+
+    <div id="login-form" class="form-container">
+      <h2>Formulário de Login</h2>
+      <input type="text" placeholder="Nickname" /><br /><br />
+      <input type="password" placeholder="Senha" /><br /><br />
+      <button>Entrar</button>
+    </div>
+
+    <div id="register-form" class="form-container" style="display: none">
+      <h2>Formulário de Cadastro</h2>
+      <input type="text" placeholder="Nickname" /><br /><br />
+      <input type="email" placeholder="Email (opcional)" /><br /><br />
+      <input type="password" placeholder="Senha" /><br /><br />
+      <button>Cadastrar</button>
+    </div>
+
+    <div
+      id="log"
+      style="
+        margin-top: 20px;
+        padding: 10px;
+        background: #f0f0f0;
+        border-radius: 4px;
+      "
+    >
+      <strong>Log de eventos:</strong>
+      <div id="log-content"></div>
+    </div>
+
+    <script>
+      function log(message) {
+        const logContent = document.getElementById('log-content')
+        const timestamp = new Date().toLocaleTimeString()
+        logContent.innerHTML += `<div>${timestamp} - ${message}</div>`
+      }
+
+      function switchTab(tab) {
+        log(`Trocando para tab: ${tab}`)
+
+        // Remove active de todos os botões
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.classList.remove('active')
+        })
+
+        // Adiciona active no botão clicado
+        event.target.classList.add('active')
+
+        // Mostra/esconde formulários
+        const loginForm = document.getElementById('login-form')
+        const registerForm = document.getElementById('register-form')
+
+        if (tab === 'login') {
+          loginForm.style.display = 'block'
+          registerForm.style.display = 'none'
+          log('Mostrando formulário de login')
+        } else {
+          loginForm.style.display = 'none'
+          registerForm.style.display = 'block'
+          log('Mostrando formulário de cadastro')
+        }
+      }
+
+      log('Página carregada com sucesso')
+    </script>
+  </body>
+</html>
